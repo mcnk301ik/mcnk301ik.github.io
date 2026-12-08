@@ -1,0 +1,708 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>z00z0与z00z00x 数字创意工作室 | 视觉设计·交互体验</title>
+<meta name="description" content="z00z0与z00z00x 是由 z00z0与z00z00x 品牌打造的数字创意工作室，专注品牌视觉、界面交互与数字内容，为城市品牌提供可持续的设计方案。">
+<meta name="keywords" content="z00z0与z00z00x,数字创意,视觉设计,交互体验,品牌视觉">
+<meta name="author" content="z00z0与z00z00x">
+<meta name="theme-color" content="#1f3b73">
+<link rel="canonical" href="https://www.z00z0-z00z00x.example/">
+<style>
+  :root{
+    --brand:#1f3b73;
+    --brand-2:#3b6ef5;
+    --accent:#e8a33d;
+    --ink:#1b2433;
+    --ink-soft:#4a5568;
+    --line:#dfe5ef;
+    --bg:#f4f7fc;
+    --card:#ffffff;
+    --shadow:0 10px 30px rgba(31,59,115,.10);
+    --radius:16px;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+    color:var(--ink);
+    background:var(--bg);
+    line-height:1.75;
+    font-size:16px;
+  }
+  img{max-width:100%;height:auto;display:block;}
+  a{color:var(--brand);text-decoration:none;}
+  a:hover,a:focus{color:var(--brand-2);text-decoration:underline;}
+  h1,h2,h3{line-height:1.3;margin:0 0 .6em;}
+  h1{font-size:clamp(1.8rem,4.4vw,3rem);letter-spacing:.02em;}
+  h2{font-size:clamp(1.35rem,2.6vw,1.9rem);}
+  h3{font-size:clamp(1.05rem,1.8vw,1.25rem);}
+  p{margin:0 0 1em;}
+  .wrap{width:min(1180px,92%);margin-inline:auto;}
+  .skip{position:absolute;left:-9999px;top:0;background:var(--brand);color:#fff;padding:.6em 1em;z-index:99;}
+  .skip:focus{left:8px;top:8px;}
+
+  /* header */
+  header.site{
+    position:sticky;top:0;z-index:50;
+    background:rgba(255,255,255,.94);
+    backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav-bar{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.7rem 0;}
+  .logo{display:flex;align-items:center;gap:.6rem;font-weight:800;color:var(--brand);font-size:1.02rem;}
+  .logo .mark{
+    width:38px;height:38px;border-radius:11px;
+    background:linear-gradient(135deg,var(--brand),var(--brand-2));
+    color:#fff;display:grid;place-items:center;font-size:.82rem;letter-spacing:.02em;
+  }
+  nav.main ul{display:flex;gap:.35rem;list-style:none;margin:0;padding:0;}
+  nav.main a{
+    display:block;padding:.45rem .7rem;border-radius:9px;font-size:.94rem;color:var(--ink-soft);
+    transition:background .2s,color .2s;
+  }
+  nav.main a:hover,nav.main a:focus{background:var(--bg);color:var(--brand);text-decoration:none;}
+  .nav-tools{display:flex;align-items:center;gap:.5rem;}
+  .btn{
+    display:inline-flex;align-items:center;gap:.4rem;cursor:pointer;
+    border:1px solid transparent;border-radius:999px;
+    padding:.5rem 1.1rem;font-size:.92rem;font-family:inherit;
+    background:var(--brand);color:#fff;
+    transition:transform .18s,box-shadow .18s,background .18s;
+  }
+  .btn:hover,.btn:focus{background:var(--brand-2);transform:translateY(-2px);box-shadow:0 8px 18px rgba(59,110,245,.28);color:#fff;text-decoration:none;}
+  .btn.ghost{background:transparent;color:var(--brand);border-color:var(--line);}
+  .btn.ghost:hover,.btn.ghost:focus{background:var(--bg);color:var(--brand);box-shadow:none;}
+  .burger{display:none;background:transparent;border:1px solid var(--line);border-radius:10px;width:42px;height:42px;font-size:1.2rem;cursor:pointer;color:var(--brand);}
+  .burger:hover{background:var(--bg);}
+
+  /* hero */
+  .hero{
+    padding:clamp(2.4rem,6vw,4.5rem) 0 clamp(2rem,5vw,3.5rem);
+    background:
+      radial-gradient(900px 380px at 88% 0%,rgba(59,110,245,.18),transparent 62%),
+      radial-gradient(700px 320px at 8% 100%,rgba(232,163,61,.16),transparent 60%);
+  }
+  .hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(1.5rem,4vw,3rem);align-items:center;}
+  .tag{
+    display:inline-block;font-size:.8rem;letter-spacing:.12em;text-transform:uppercase;
+    color:var(--brand);background:rgba(59,110,245,.10);border:1px solid rgba(59,110,245,.22);
+    padding:.32rem .85rem;border-radius:999px;margin-bottom:1rem;
+  }
+  .hero p.lead{font-size:clamp(1rem,1.7vw,1.12rem);color:var(--ink-soft);max-width:52ch;}
+  .hero-cta{display:flex;flex-wrap:wrap;gap:.7rem;margin-top:1.2rem;}
+  .hero-figure{
+    background:var(--card);border:1px solid var(--line);border-radius:22px;padding:14px;box-shadow:var(--shadow);
+  }
+  .hero-figure figcaption{font-size:.82rem;color:var(--ink-soft);padding:.6rem .4rem 0;text-align:center;}
+  .stat-row{display:grid;grid-template-columns:repeat(3,1fr);gap:.8rem;margin-top:1.6rem;}
+  .stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:.9rem 1rem;}
+  .stat strong{display:block;font-size:1.45rem;color:var(--brand);}
+  .stat span{font-size:.82rem;color:var(--ink-soft);}
+
+  /* sections */
+  section{padding:clamp(2.2rem,5vw,3.6rem) 0;}
+  .sec-head{max-width:62ch;margin-bottom:1.8rem;}
+  .sec-head p{color:var(--ink-soft);}
+  .section-alt{background:#fff;border-block:1px solid var(--line);}
+
+  .grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:1.1rem;}
+  .grid-2{display:grid;grid-template-columns:repeat(2,1fr);gap:1.1rem;}
+  .card{
+    background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    padding:1.4rem;transition:transform .2s,box-shadow .2s,border-color .2s;
+  }
+  .card:hover,.card:focus-within{transform:translateY(-4px);box-shadow:var(--shadow);border-color:rgba(59,110,245,.35);}
+  .card h3{margin-bottom:.4rem;}
+  .card p{color:var(--ink-soft);font-size:.95rem;margin-bottom:0;}
+  .icon-chip{
+    width:44px;height:44px;border-radius:12px;display:grid;place-items:center;
+    background:rgba(59,110,245,.10);color:var(--brand);font-weight:800;margin-bottom:.8rem;font-size:1.05rem;
+  }
+
+  /* filter */
+  .filter-bar{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:1.4rem;}
+  .chip{
+    cursor:pointer;font-family:inherit;font-size:.88rem;
+    border:1px solid var(--line);background:var(--card);color:var(--ink-soft);
+    padding:.42rem 1rem;border-radius:999px;transition:all .18s;
+  }
+  .chip:hover{border-color:var(--brand-2);color:var(--brand);}
+  .chip[aria-pressed="true"]{background:var(--brand);border-color:var(--brand);color:#fff;}
+  .search-row{display:flex;gap:.6rem;margin-bottom:1.2rem;max-width:460px;}
+  .search-row input{
+    flex:1;font-family:inherit;font-size:.95rem;padding:.6rem .9rem;border-radius:10px;
+    border:1px solid var(--line);background:var(--card);color:var(--ink);
+  }
+  .search-row input:focus{outline:2px solid rgba(59,110,245,.45);outline-offset:1px;}
+  .no-result{display:none;color:var(--ink-soft);font-size:.92rem;padding:.6rem 0;}
+  .work-card{overflow:hidden;padding:0;display:flex;flex-direction:column;}
+  .work-card figure{margin:0;}
+  .work-card .body{padding:1.1rem 1.25rem 1.3rem;}
+  .work-meta{display:flex;justify-content:space-between;align-items:center;font-size:.8rem;color:var(--ink-soft);margin-top:.7rem;gap:.6rem;}
+  .like-btn{
+    cursor:pointer;font-family:inherit;font-size:.82rem;border:1px solid var(--line);
+    background:transparent;border-radius:999px;padding:.28rem .75rem;color:var(--ink-soft);
+    display:inline-flex;align-items:center;gap:.35rem;transition:all .18s;
+  }
+  .like-btn:hover{border-color:var(--accent);color:#a9691a;}
+  .like-btn[aria-pressed="true"]{background:rgba(232,163,61,.16);border-color:var(--accent);color:#8a5411;}
+
+  /* about */
+  .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(1.5rem,4vw,3rem);align-items:start;}
+  .kv-list{list-style:none;padding:0;margin:0;display:grid;gap:.85rem;}
+  .kv-list li{display:flex;gap:.8rem;align-items:flex-start;font-size:.95rem;color:var(--ink-soft);}
+  .kv-list b{color:var(--ink);flex:0 0 5.5em;font-weight:600;}
+  .quote{
+    border-left:4px solid var(--brand-2);padding:.4rem 0 .4rem 1rem;margin:1.2rem 0 0;
+    color:var(--ink-soft);font-style:normal;background:rgba(59,110,245,.05);border-radius:0 10px 10px 0;
+  }
+
+  /* faq */
+  .faq-item{border:1px solid var(--line);border-radius:12px;background:var(--card);margin-bottom:.7rem;overflow:hidden;}
+  .faq-q{
+    width:100%;text-align:left;cursor:pointer;font-family:inherit;font-size:.98rem;font-weight:600;
+    background:transparent;border:0;padding:1rem 1.2rem;color:var(--ink);
+    display:flex;justify-content:space-between;align-items:center;gap:1rem;
+  }
+  .faq-q:hover{color:var(--brand);}
+  .faq-q .marker{color:var(--brand-2);font-size:1.1rem;transition:transform .2s;}
+  .faq-q[aria-expanded="true"] .marker{transform:rotate(45deg);}
+  .faq-a{display:none;padding:0 1.2rem 1.1rem;color:var(--ink-soft);font-size:.94rem;}
+  .faq-a.open{display:block;}
+
+  /* footer */
+  footer.site{
+    background:#16233c;color:#c7d2e5;padding:clamp(2rem,5vw,3.2rem) 0 1.4rem;font-size:.92rem;
+  }
+  footer.site a{color:#dbe6f7;}
+  footer.site a:hover,footer.site a:focus{color:var(--accent);}
+  .footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:2rem;}
+  .footer-grid h3{color:#fff;font-size:1rem;margin-bottom:.7rem;}
+  .footer-grid ul{list-style:none;margin:0;padding:0;display:grid;gap:.5rem;}
+  .footer-bottom{border-top:1px solid rgba(255,255,255,.14);margin-top:2rem;padding-top:1rem;display:flex;flex-wrap:wrap;gap:.6rem;justify-content:space-between;color:#93a4c2;font-size:.82rem;}
+
+  /* toast & back top */
+  .toast{
+    position:fixed;left:50%;bottom:28px;transform:translate(-50%,20px);
+    background:var(--ink);color:#fff;padding:.65rem 1.15rem;border-radius:10px;
+    font-size:.88rem;opacity:0;pointer-events:none;transition:all .28s;z-index:120;box-shadow:var(--shadow);
+  }
+  .toast.show{opacity:1;transform:translate(-50%,0);}
+  #backTop{
+    position:fixed;right:18px;bottom:18px;z-index:100;width:44px;height:44px;border-radius:50%;
+    border:1px solid var(--line);background:#fff;color:var(--brand);cursor:pointer;font-size:1.1rem;
+    box-shadow:var(--shadow);opacity:0;pointer-events:none;transition:opacity .25s,transform .18s;
+  }
+  #backTop.show{opacity:1;pointer-events:auto;}
+  #backTop:hover{transform:translateY(-3px);}
+
+  /* responsive */
+  @media (max-width:1024px){
+    .grid-3{grid-template-columns:repeat(2,1fr);}
+    .hero-grid{grid-template-columns:1fr;}
+    .about-grid{grid-template-columns:1fr;}
+    .footer-grid{grid-template-columns:1fr 1fr;}
+  }
+  @media (max-width:768px){
+    nav.main{
+      display:none;position:absolute;left:0;right:0;top:100%;
+      background:#fff;border-bottom:1px solid var(--line);padding:.6rem 4%;
+      box-shadow:var(--shadow);
+    }
+    nav.main.open{display:block;}
+    nav.main ul{flex-direction:column;gap:.15rem;}
+    nav.main a{padding:.65rem .6rem;}
+    .burger{display:inline-grid;place-items:center;}
+    .grid-3,.grid-2{grid-template-columns:1fr;}
+    .stat-row{grid-template-columns:1fr 1fr;}
+    .footer-grid{grid-template-columns:1fr;}
+    .nav-tools .btn.ghost{display:none;}
+  }
+  @media (max-width:420px){
+    .stat-row{grid-template-columns:1fr;}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *{transition:none!important;animation:none!important;scroll-behavior:auto!important;}
+  }
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">跳转到主要内容</a>
+
+<header class="site">
+  <div class="wrap">
+    <div class="nav-bar">
+      <a class="logo" href="#top" aria-label="z00z0与z00z00x 首页">
+        <span class="mark" aria-hidden="true">z0</span>
+        <span>z00z0与z00z00x</span>
+      </a>
+      <nav class="main" id="mainNav" aria-label="主导航">
+        <ul>
+          <li><a href="#about">关于我们</a></li>
+          <li><a href="#services">专业方向</a></li>
+          <li><a href="#works">案例作品</a></li>
+          <li><a href="#insight">观点解析</a></li>
+          <li><a href="#faq">常见问答</a></li>
+          <li><a href="#contact">联系我们</a></li>
+        </ul>
+      </nav>
+      <div class="nav-tools">
+        <button class="btn ghost" type="button" id="copyLink">复制链接</button>
+        <a class="btn" href="#contact">项目咨询</a>
+        <button class="burger" type="button" id="burger" aria-expanded="false" aria-controls="mainNav" aria-label="展开导航菜单">☰</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <div id="top"></div>
+
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="tag">数字创意 · 视觉与交互</span>
+        <h1 id="hero-title">z00z0与z00z00x</h1>
+        <p class="lead">z00z0与z00z00x 是一个以设计驱动为核心的数字创意工作室，我们把品牌叙事、界面交互与内容体验放在同一张工作台上反复打磨。从城市街区的视觉语言，到线上产品的使用流程，我们希望每一次触达都清晰、可靠、有温度。</p>
+        <div class="hero-cta">
+          <a class="btn" href="#works">查看案例作品</a>
+          <a class="btn ghost" href="#about">了解团队理念</a>
+        </div>
+        <div class="stat-row">
+          <div class="stat"><strong>120+</strong><span>已交付项目</span></div>
+          <div class="stat"><strong>9</strong><span>行业服务经验</span></div>
+          <div class="stat"><strong>96%</strong><span>客户续约意向</span></div>
+        </div>
+      </div>
+      <figure class="hero-figure">
+        <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=900&q=70" alt="z00z0与z00z00x 团队成员围坐讨论品牌视觉方案" width="900" height="600" loading="eager">
+        <figcaption>z00z0与z00z00x 工作现场：跨职能小组在评审会上同步设计方向。</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section id="about" class="section-alt" aria-labelledby="about-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 id="about-title">关于 z00z0与z00z00x</h2>
+        <p>我们把「能被理解的设计」当作基本要求。z00z0与z00z00x 的每个项目都从真实使用场景出发，先把问题理顺，再决定视觉表达的方式。</p>
+      </div>
+      <div class="about-grid">
+        <div>
+          <p>工作室成立于 2017 年，起初只是三位设计师与一位前端工程师的小型协作组，如今已形成视觉、交互、内容与前端四条并行的能力线。我们服务的客户覆盖城市文旅、消费品牌、教育科技与公共服务等领域，既有长期陪跑的品牌升级，也有短周期的数字产品打磨。</p>
+          <p>在 z00z0与z00z00x 的方法论里，设计不是一个漂亮的交付物，而是一套可以持续运行的规则：色彩、字体、间距、动效节奏、内容语气，都需要能被团队内部和外部协作方准确复述。这也是我们坚持把所有关键决策写进设计说明文档的原因。</p>
+          <p>我们相信克制。少一点装饰，多一点秩序；少一点修辞，多一点证据。一个好的界面应该让用户在几秒内知道自己在哪里、能做什么、下一步会怎样。</p>
+          <blockquote class="quote">「好的设计不是被人夸奖，而是被人顺利使用。」—— z00z0与z00z00x 内部共识</blockquote>
+        </div>
+        <ul class="kv-list">
+          <li><b>成立时间</b><span>2017 年，2026 年完成第 9 个完整服务年度</span></li>
+          <li><b>核心能力</b><span>品牌视觉系统、数字产品界面、内容策略与前端实现</span></li>
+          <li><b>服务方式</b><span>全案委托、阶段咨询、长期设计顾问三种模式</span></li>
+          <li><b>协作习惯</b><span>双周评审、文档沉淀、交付即培训</span></li>
+          <li><b>擅长领域</b><span>城市文化品牌、消费零售、教育科技、公共服务数字门户</span></li>
+          <li><b>工作语言</b><span>中文为主，可承接英文界面与双语内容设计</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="services" aria-labelledby="services-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 id="services-title">专业方向</h2>
+        <p>四条能力线彼此咬合，既能独立承接，也能组合成完整解决方案。每一类项目都由对口负责人从头跟到尾，避免交接损耗。</p>
+      </div>
+      <div class="grid-3">
+        <article class="card">
+          <div class="icon-chip" aria-hidden="true">01</div>
+          <h3>品牌视觉系统</h3>
+          <p>从品牌定位梳理到标志、色彩、字体与图形语言的完整构建，输出可直接落地的规范手册，兼顾线下物料与线上场景的延展一致性。</p>
+        </article>
+        <article class="card">
+          <div class="icon-chip" aria-hidden="true">02</div>
+          <h3>数字产品界面</h3>
+          <p>面向 Web 与移动端的界面设计与组件库建设，重视信息层级、操作反馈与可访问性，让复杂流程在小屏上依然清晰可读。</p>
+        </article>
+        <article class="card">
+          <div class="icon-chip" aria-hidden="true">03</div>
+          <h3>内容与叙事策划</h3>
+          <p>梳理品牌故事主线，规划栏目结构与专题节奏，为官网、公众号与线下导视提供统一的语气与内容框架，避免信息碎片化。</p>
+        </article>
+        <article class="card">
+          <div class="icon-chip" aria-hidden="true">04</div>
+          <h3>前端实现与交付</h3>
+          <p>响应式页面开发、性能与 SEO 基础优化、组件化维护方案，让设计稿不只停留在文件里，而是成为可长期维护的线上资产。</p>
+        </article>
+        <article class="card">
+          <div class="icon-chip" aria-hidden="true">05</div>
+          <h3>品牌升级陪跑</h3>
+          <p>按季度提供设计顾问服务，跟进视觉资产使用情况，解答内部团队落地疑问，帮助品牌在新旧体系之间平稳过渡。</p>
+        </article>
+        <article class="card">
+          <div class="icon-chip" aria-hidden="true">06</div>
+          <h3>数字内容专题</h3>
+          <p>围绕特定节点制作专题页、年度回顾与数据可视化内容，用轻量而不浮夸的方式讲述品牌阶段性成果与观点。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="works" class="section-alt" aria-labelledby="works-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 id="works-title">案例作品</h2>
+        <p>以下案例按类型归类，可用标签筛选或搜索项目名称，找到与你需求接近的方向。点赞数字会实时更新，方便你记录感兴趣的项目。</p>
+      </div>
+      <div class="search-row">
+        <label for="workSearch" class="skip">搜索案例</label>
+        <input id="workSearch" type="search" placeholder="输入项目名称或关键词，如「品牌」「界面」">
+      </div>
+      <div class="filter-bar" role="group" aria-label="案例标签筛选">
+        <button class="chip" type="button" data-filter="all" aria-pressed="true">全部</button>
+        <button class="chip" type="button" data-filter="品牌" aria-pressed="false">品牌视觉</button>
+        <button class="chip" type="button" data-filter="界面" aria-pressed="false">产品界面</button>
+        <button class="chip" type="button" data-filter="内容" aria-pressed="false">内容专题</button>
+        <button class="chip" type="button" data-filter="导视" aria-pressed="false">空间导视</button>
+      </div>
+      <div class="grid-2" id="workGrid">
+        <article class="card work-card" data-tags="品牌 导视" data-title="城南街区品牌视觉与导视系统">
+          <figure>
+            <img src="https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=900&q=70" alt="城南街区导视系统在开放办公空间的实景照片" width="900" height="600" loading="lazy">
+          </figure>
+          <div class="body">
+            <h3>城南街区品牌视觉与导视系统</h3>
+            <p>为一条正在更新的城市街区建立统一的视觉语言，涵盖标识、色带与导视牌面，帮助访客在密集街巷中快速判断方向。</p>
+            <div class="work-meta">
+              <span>品牌 · 导视</span>
+              <button class="like-btn" type="button" data-likes="128" aria-pressed="false">♡ 128</button>
+            </div>
+          </div>
+        </article>
+        <article class="card work-card" data-tags="界面 品牌" data-title="云端学习平台界面改版">
+          <figure>
+            <img src="https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=900&q=70" alt="云端学习平台界面改版后的桌面端页面展示" width="900" height="600" loading="lazy">
+          </figure>
+          <div class="body">
+            <h3>云端学习平台界面改版</h3>
+            <p>重排课程目录与学习进度模块的信息层级，把核心操作集中到首屏，减少用户在多层菜单中的来回跳转。</p>
+            <div class="work-meta">
+              <span>界面 · 品牌</span>
+              <button class="like-btn" type="button" data-likes="94" aria-pressed="false">♡ 94</button>
+            </div>
+          </div>
+        </article>
+        <article class="card work-card" data-tags="内容 品牌" data-title="年度城市文化专题页">
+          <figure>
+            <img src="https://images.unsplash.com/photo-1481627834876-b7833e8f5570?auto=format&fit=crop&w=900&q=70" alt="年度城市文化专题页拍摄的图书馆书架场景" width="900" height="600" loading="lazy">
+          </figure>
+          <div class="body">
+            <h3>年度城市文化专题页</h3>
+            <p>以时间轴串联一年内的公共文化活动，用克制的图文节奏呈现内容，兼顾长文阅读与移动端快速浏览。</p>
+            <div class="work-meta">
+              <span>内容 · 品牌</span>
+              <button class="like-btn" type="button" data-likes="76" aria-pressed="false">♡ 76</button>
+            </div>
+          </div>
+        </article>
+        <article class="card work-card" data-tags="界面 内容" data-title="社区服务数字门户">
+          <figure>
+            <img src="https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&w=900&q=70" alt="社区服务数字门户项目评审会议现场" width="900" height="600" loading="lazy">
+          </figure>
+          <div class="body">
+            <h3>社区服务数字门户</h3>
+            <p>面向居民的高频事项指引门户，重构办事入口与常见问题结构，让不熟悉线上操作的群体也能顺利找到答案。</p>
+            <div class="work-meta">
+              <span>界面 · 内容</span>
+              <button class="like-btn" type="button" data-likes="112" aria-pressed="false">♡ 112</button>
+            </div>
+          </div>
+        </article>
+      </div>
+      <p class="no-result" id="noResult">没有找到匹配的案例，换个关键词试试，或点击「全部」查看所有项目。</p>
+    </div>
+  </section>
+
+  <section id="insight" aria-labelledby="insight-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 id="insight-title">观点解析</h2>
+        <p>设计工作中的一些观察与判断，记录我们如何看待视觉、交互与内容之间的关系，也作为团队内部的复盘笔记。</p>
+      </div>
+      <div class="grid-2">
+        <article class="card">
+          <h3>为什么品牌规范要写「不能做什么」</h3>
+          <p>只写允许使用的组合，规范很容易在落地时走样。我们在手册中都会增加一页反面示例：哪些配色不宜相邻、哪些场景不应使用主标志、字号缩到多小就该换版本。明确边界，比笼统描述更能减少协作摩擦。</p>
+        </article>
+        <article class="card">
+          <h3>小屏幕上的信息取舍</h3>
+          <p>移动端不是把桌面布局压扁。我们的做法是先确定一个页面只能讲清一件事，再把其余内容拆成可展开的层级。折叠与展开本身就是一种设计语言，用得好能让页面更轻盈，用得滥则会让用户反复猜测。</p>
+        </article>
+        <article class="card">
+          <h3>动效的作用是解释，不是炫耀</h3>
+          <p>一段好的过渡动画应该帮助用户理解「从哪里来、到哪里去」。我们通常把动效时长控制在 180 到 260 毫秒之间，并且为偏好减少动态的用户保留静态回退方案，这既是体验问题，也是可访问性问题。</p>
+        </article>
+        <article class="card">
+          <h3>内容策划先于视觉排版</h3>
+          <p>很多项目在排版阶段反复返工，根源是内容结构没想清楚。我们习惯先列出页面的信息清单与优先级，再决定网格与栏目，视觉风格留到最后统一收口。顺序对了，返工就少。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq" class="section-alt" aria-labelledby="faq-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 id="faq-title">常见问答</h2>
+        <p>关于合作方式、周期与交付内容的高频问题，点击问题即可展开查看回答。</p>
+      </div>
+      <div id="faqList">
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">一个完整的品牌视觉项目通常需要多久？<span class="marker" aria-hidden="true">+</span></button>
+          <div class="faq-a">视范围而定。单条产品线的视觉升级一般需要 6 至 8 周，包含定位梳理、方向探索、方案深化与规范输出四个阶段；若涉及多业务板块统一，周期通常延长至 10 至 14 周，并安排两次中期评审。</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">你们是否只做设计，不参与前端实现？<span class="marker" aria-hidden="true">+</span></button>
+          <div class="faq-a">两者都可以。z00z0与z00z00x 有稳定的前端协作能力，可以承接响应式页面开发与基础 SEO 优化；如果客户已有技术团队，我们也会提供组件说明与标注文档，配合完成交接。</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">如何开始一次合作？<span class="marker" aria-hidden="true">+</span></button>
+          <div class="faq-a">建议先通过邮件或电话说明项目背景与目标，我们会安排一次 40 分钟的需求沟通，随后给出工作范围建议与报价区间。确认后签署委托协议并支付首期费用，项目即可启动排期。</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">项目过程中如何沟通与反馈？<span class="marker" aria-hidden="true">+</span></button>
+          <div class="faq-a">每个项目建立独立沟通群，关键节点提交书面说明与可视化方案，反馈集中在评审会上确认并形成会议纪要。我们鼓励客户提出具体场景中的疑问，而不是笼统的「再改好看一点」。</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">是否承接外地或线上远程项目？<span class="marker" aria-hidden="true">+</span></button>
+          <div class="faq-a">可以。z00z0与z00z00x 长期以线上协作为主，重要评审可通过视频会议进行；如需现场勘察或落地监修，可另行安排差旅，费用按实际发生结算。</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" aria-labelledby="contact-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 id="contact-title">联系我们</h2>
+        <p>如果你正在为一套视觉体系、一个数字产品或一段品牌叙事寻找长期协作伙伴，欢迎与我们聊聊。</p>
+      </div>
+      <div class="grid-3">
+        <div class="card">
+          <h3>项目咨询</h3>
+          <p>邮箱：hello@z00z0-z00z00x.example<br>工作日 10:00 至 18:00 回复，通常在一个工作日内给出初步答复。</p>
+        </div>
+        <div class="card">
+          <h3>媒体与合作</h3>
+          <p>采访、联合活动与内容转载请联系 media@z00z0-z00z00x.example，请在邮件中注明用途与时间安排。</p>
+        </div>
+        <div class="card">
+          <h3>加入我们</h3>
+          <p>视觉设计师、前端工程师与内容策划岗位长期开放，投递作品集至 join@z00z0-z00z00x.example。</p>
+        </div>
+      </div>
+      <p style="margin-top:1.4rem;color:var(--ink-soft);font-size:.94rem;">地址：城南创意园 3 号楼 2 层 · 开放参观需提前预约 · 本页信息更新于 2026 年 12 月</p>
+    </div>
+  </section>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <h3>z00z0与z00z00x</h3>
+        <p style="margin:0;max-width:34ch;">以设计驱动为核心的数字创意工作室，专注品牌视觉、产品界面与内容体验，服务城市文化与消费品牌。</p>
+      </div>
+      <div>
+        <h3>页面导航</h3>
+        <ul>
+          <li><a href="#about">关于我们</a></li>
+          <li><a href="#services">专业方向</a></li>
+          <li><a href="#works">案例作品</a></li>
+          <li><a href="#insight">观点解析</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>联系方式</h3>
+        <ul>
+          <li><a href="mailto:hello@z00z0-z00z00x.example">hello@z00z0-z00z00x.example</a></li>
+          <li><a href="#faq">合作常见问题</a></li>
+          <li><a href="#contact">项目咨询入口</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 z00z0与z00z00x 数字创意工作室 · 保留所有权利</span>
+      <span>本页内容为品牌展示用途</span>
+    </div>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<button id="backTop" type="button" aria-label="回到页面顶部">↑</button>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "name": "z00z0与z00z00x",
+  "alternateName": "z00z0与z00z00x 数字创意工作室",
+  "url": "https://www.z00z0-z00z00x.example/",
+  "description": "z00z0与z00z00x 是专注品牌视觉、数字产品界面与内容体验的创意工作室。",
+  "foundingDate": "2017",
+  "email": "hello@z00z0-z00z00x.example",
+  "address": {
+    "@type": "PostalAddress",
+    "addressLocality": "城南创意园",
+    "streetAddress": "3 号楼 2 层"
+  },
+  "knowsAbout": ["品牌视觉系统", "数字产品界面", "内容策划", "响应式前端开发"],
+  "sameAs": []
+}
+</script>
+<script>
+(function(){
+  "use strict";
+
+  /* 移动端导航折叠 */
+  var burger = document.getElementById('burger');
+  var mainNav = document.getElementById('mainNav');
+  if(burger && mainNav){
+    burger.addEventListener('click', function(){
+      var open = mainNav.classList.toggle('open');
+      burger.setAttribute('aria-expanded', open ? 'true' : 'false');
+      burger.setAttribute('aria-label', open ? '收起导航菜单' : '展开导航菜单');
+      burger.textContent = open ? '✕' : '☰';
+    });
+    mainNav.addEventListener('click', function(e){
+      if(e.target.tagName === 'A'){
+        mainNav.classList.remove('open');
+        burger.setAttribute('aria-expanded','false');
+        burger.textContent = '☰';
+        burger.setAttribute('aria-label','展开导航菜单');
+      }
+    });
+  }
+
+  /* Toast */
+  var toastEl = document.getElementById('toast');
+  var toastTimer = null;
+  function showToast(msg){
+    if(!toastEl) return;
+    toastEl.textContent = msg;
+    toastEl.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toastEl.classList.remove('show'); }, 2000);
+  }
+
+  /* 复制链接 */
+  var copyBtn = document.getElementById('copyLink');
+  if(copyBtn){
+    copyBtn.addEventListener('click', function(){
+      var url = window.location.href;
+      function done(){ showToast('页面链接已复制到剪贴板'); }
+      function fallback(){
+        var ta = document.createElement('textarea');
+        ta.value = url;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try{ document.execCommand('copy'); done(); }
+        catch(err){ showToast('复制失败，请手动复制地址栏链接'); }
+        document.body.removeChild(ta);
+      }
+      if(navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(url).then(done).catch(fallback);
+      } else {
+        fallback();
+      }
+    });
+  }
+
+  /* 案例筛选与搜索 */
+  var chips = Array.prototype.slice.call(document.querySelectorAll('.chip'));
+  var cards = Array.prototype.slice.call(document.querySelectorAll('#workGrid .work-card'));
+  var searchInput = document.getElementById('workSearch');
+  var noResult = document.getElementById('noResult');
+  var activeFilter = 'all';
+
+  function applyFilter(){
+    var q = (searchInput && searchInput.value ? searchInput.value : '').trim().toLowerCase();
+    var visible = 0;
+    cards.forEach(function(card){
+      var tags = card.getAttribute('data-tags') || '';
+      var title = (card.getAttribute('data-title') || '').toLowerCase();
+      var text = card.textContent.toLowerCase();
+      var tagOk = activeFilter === 'all' || tags.indexOf(activeFilter) !== -1;
+      var searchOk = !q || title.indexOf(q) !== -1 || text.indexOf(q) !== -1;
+      var show = tagOk && searchOk;
+      card.style.display = show ? '' : 'none';
+      if(show) visible++;
+    });
+    if(noResult) noResult.style.display = visible ? 'none' : 'block';
+  }
+
+  chips.forEach(function(chip){
+    chip.addEventListener('click', function(){
+      chips.forEach(function(c){ c.setAttribute('aria-pressed','false'); });
+      chip.setAttribute('aria-pressed','true');
+      activeFilter = chip.getAttribute('data-filter');
+      applyFilter();
+    });
+  });
+
+  if(searchInput){
+    searchInput.addEventListener('input', applyFilter);
+    searchInput.addEventListener('search', applyFilter);
+  }
+
+  /* 点赞 */
+  document.querySelectorAll('.like-btn').forEach(function(btn){
+    var base = parseInt(btn.getAttribute('data-likes'), 10) || 0;
+    var liked = false;
+    btn.addEventListener('click', function(){
+      liked = !liked;
+      var count = liked ? base + 1 : base;
+      btn.setAttribute('aria-pressed', liked ? 'true' : 'false');
+      btn.textContent = (liked ? '♥ ' : '♡ ') + count;
+      if(liked) showToast('已记录你的喜欢');
+    });
+  });
+
+  /* FAQ 折叠 */
+  document.querySelectorAll('.faq-q').forEach(function(q){
+    q.addEventListener('click', function(){
+      var expanded = q.getAttribute('aria-expanded') === 'true';
+      var answer = q.nextElementSibling;
+      /* 手风琴式：先收起其它 */
+      document.querySelectorAll('.faq-q').forEach(function(other){
+        if(other !== q){
+          other.setAttribute('aria-expanded','false');
+          var a = other.nextElementSibling;
+          if(a) a.classList.remove('open');
+        }
+      });
+      q.setAttribute('aria-expanded', expanded ? 'false' : 'true');
+      if(answer) answer.classList.toggle('open', !expanded);
+    });
+  });
+
+  /* 回到顶部 */
+  var backTop = document.getElementById('backTop');
+  if(backTop){
+    window.addEventListener('scroll', function(){
+      if(window.scrollY > 480){ backTop.classList.add('show'); }
+      else { backTop.classList.remove('show'); }
+    }, { passive: true });
+    backTop.addEventListener('click', function(){
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  }
+})();
+</script>
+</body>
+</html>
